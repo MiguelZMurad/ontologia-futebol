@@ -21,3 +21,9 @@ Eles não são versionados neste repositório: para baixá-los, rode
     python3 importador/baixar_dados.py <competition_id> <season_id>
 
 Por exemplo, `python3 importador/baixar_dados.py 43 106` baixa a Copa do Mundo de 2022.
+
+## Convenções
+
+- Rode `git pull` antes de começar a trabalhar e antes de dar `push`.
+- Mensagens de commit em português, curtas e no imperativo (ex.: "Modela finalização e resultado").
+- Nunca commitar a pasta `dados/`: os dados são sempre recriados pelo script.

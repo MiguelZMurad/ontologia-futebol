@@ -1,0 +1,18 @@
+# Dados brutos baixados do StatsBomb (recriados pelo script)
+dados/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.bbl
+*.blg
+
+# Sistema
+.DS_Store

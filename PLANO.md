@@ -46,5 +46,4 @@ StatsBomb (JSON) → importador em Python (rdflib) → Turtle → base de tripla
       Alternativa: Premier League 2015/16 (380 partidas, ~1 GB), com números por jogador
       mais confiáveis para análise de desempenho. Como o script recebe o campeonato como
       parâmetro, dá para desenvolver com a Copa América 2024 e trocar depois.
-- [ ] **Base de triplas.** O professor citou o Stardog, que exige licença.
-      Sugestão: GraphDB Free ou Apache Jena Fuseki. Vale confirmar com o professor.
+- [x] **Base de triplas.** Decidido: Apache Jena Fuseki 6.3.0 (testado e funcionando).

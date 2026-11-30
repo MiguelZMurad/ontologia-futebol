@@ -42,7 +42,7 @@ StatsBomb (JSON) → importador em Python (rdflib) → Turtle → base de tripla
 ## Decisões em aberto
 
 - [ ] **Recorte.** Concorda em focar em finalizações e xG, com essas QCs?
-- [ ] **Campeonato.** Sugestão: Copa do Mundo 2022 (64 partidas, ~175 MB), leve e conhecida.
+- [x] **Campeonato.** Decidido: Copa do Mundo 2022 (64 partidas, ~175 MB).
       Alternativa: Premier League 2015/16 (380 partidas, ~1 GB), com números por jogador
       mais confiáveis para análise de desempenho. Como o script recebe o campeonato como
       parâmetro, dá para desenvolver com a Copa América 2024 e trocar depois.

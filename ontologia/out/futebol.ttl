@@ -47,17 +47,30 @@
     rdfs:subClassOf gufo:QualityValue;
     owl:equivalentClass [
   rdf:type owl:Class;
-  owl:oneOf (:Defendida :ParaFora :Bloqueada :Trave)
+  owl:oneOf (:Defendida :Bloqueada :ParaFora)
 ].
 :Defendida rdf:type :ResultadoFinalizacao;
     rdf:label "[object Object]".
-:ParaFora rdf:type :ResultadoFinalizacao;
-    rdf:label "[object Object]".
 :Bloqueada rdf:type :ResultadoFinalizacao;
     rdf:label "[object Object]".
-:Trave rdf:type :ResultadoFinalizacao;
+:ParaFora rdf:type :ResultadoFinalizacao;
     rdf:label "[object Object]".
 :ResultadoFinalizacao rdfs:label "ResultadoFinalizacao"@en.
+:TipoFinalizacao rdf:type owl:Class, gufo:AbstractIndividualType, owl:NamedIndividual;
+    rdfs:subClassOf gufo:QualityValue;
+    owl:equivalentClass [
+  rdf:type owl:Class;
+  owl:oneOf (:JogadaCorrida :Penalti :CobrancaDeFalta :Escanteio)
+].
+:JogadaCorrida rdf:type :TipoFinalizacao;
+    rdf:label "[object Object]".
+:Penalti rdf:type :TipoFinalizacao;
+    rdf:label "[object Object]".
+:CobrancaDeFalta rdf:type :TipoFinalizacao;
+    rdf:label "[object Object]".
+:Escanteio rdf:type :TipoFinalizacao;
+    rdf:label "[object Object]".
+:TipoFinalizacao rdfs:label "TipoFinalizacao"@en.
 :TempoDeJogo rdf:type owl:Class, gufo:AbstractIndividualType, owl:NamedIndividual;
     rdfs:subClassOf gufo:QualityValue;
     owl:equivalentClass [
@@ -73,6 +86,25 @@
 :SegundaProrrogacao rdf:type :TempoDeJogo;
     rdf:label "[object Object]".
 :TempoDeJogo rdfs:label "TempoDeJogo"@en.
+:Fase rdf:type owl:Class, gufo:AbstractIndividualType, owl:NamedIndividual;
+    rdfs:subClassOf gufo:QualityValue;
+    owl:equivalentClass [
+  rdf:type owl:Class;
+  owl:oneOf (:FaseDeGrupos :Oitavas :Quartas :Semifinal :DisputaDeTerceiro :Final)
+].
+:FaseDeGrupos rdf:type :Fase;
+    rdf:label "[object Object]".
+:Oitavas rdf:type :Fase;
+    rdf:label "[object Object]".
+:Quartas rdf:type :Fase;
+    rdf:label "[object Object]".
+:Semifinal rdf:type :Fase;
+    rdf:label "[object Object]".
+:DisputaDeTerceiro rdf:type :Fase;
+    rdf:label "[object Object]".
+:Final rdf:type :Fase;
+    rdf:label "[object Object]".
+:Fase rdfs:label "Fase"@en.
 :Pessoa rdf:type owl:Class, gufo:Kind, owl:NamedIndividual;
     rdfs:subClassOf gufo:FunctionalComplex;
     rdfs:label "Pessoa"@en.
@@ -103,26 +135,41 @@
     rdfs:label "Assistencia"@en.
 :Jogador rdfs:subClassOf :Pessoa.
 :Gol rdfs:subClassOf :Finalizacao.
-:nome rdfs:domain :Pessoa;
+:nomePessoa rdfs:domain :Pessoa;
     rdfs:range xsd:string;
     rdf:type owl:DatatypeProperty;
     rdfs:subPropertyOf gufo:hasQualityValue;
-    rdfs:label "nome"@en.
-:nome_1 rdfs:domain :Selecao;
+    rdfs:label "nomePessoa"@en.
+:nomeSelecao rdfs:domain :Selecao;
     rdfs:range xsd:string;
     rdf:type owl:DatatypeProperty;
     rdfs:subPropertyOf gufo:hasQualityValue;
-    rdfs:label "nome"@en.
-:nome_2 rdfs:domain :Competicao;
+    rdfs:label "nomeSelecao"@en.
+:nomeCompeticao rdfs:domain :Competicao;
     rdfs:range xsd:string;
     rdf:type owl:DatatypeProperty;
     rdfs:subPropertyOf gufo:hasQualityValue;
-    rdfs:label "nome"@en.
+    rdfs:label "nomeCompeticao"@en.
 :data rdfs:domain :Partida;
     rdfs:range xsd:date;
     rdf:type owl:DatatypeProperty;
     rdfs:subPropertyOf gufo:hasQualityValue;
     rdfs:label "data"@en.
+:fase rdfs:domain :Partida;
+    rdfs:range :Fase;
+    rdf:type owl:ObjectProperty;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue;
+    rdfs:label "fase"@en.
+:golsMandante rdfs:domain :Partida;
+    rdfs:range :number;
+    rdf:type owl:DatatypeProperty;
+    rdfs:subPropertyOf gufo:hasQualityValue;
+    rdfs:label "golsMandante"@en.
+:golsVisitante rdfs:domain :Partida;
+    rdfs:range :number;
+    rdf:type owl:DatatypeProperty;
+    rdfs:subPropertyOf gufo:hasQualityValue;
+    rdfs:label "golsVisitante"@en.
 :titular rdfs:domain :Atuacao;
     rdfs:range xsd:boolean;
     rdf:type owl:DatatypeProperty;
@@ -143,6 +190,11 @@
     rdf:type owl:ObjectProperty;
     rdfs:subPropertyOf gufo:hasReifiedQualityValue;
     rdfs:label "tempo"@en.
+:tipo rdfs:domain :Finalizacao;
+    rdfs:range :TipoFinalizacao;
+    rdf:type owl:ObjectProperty;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue;
+    rdfs:label "tipo"@en.
 :parteDoCorpo rdfs:domain :Finalizacao;
     rdfs:range :ParteDoCorpo;
     rdf:type owl:ObjectProperty;
@@ -158,11 +210,6 @@
     rdf:type owl:DatatypeProperty;
     rdfs:subPropertyOf gufo:hasQualityValue;
     rdfs:label "xg"@en.
-:minuto_1 rdfs:domain :Assistencia;
-    rdfs:range :number;
-    rdf:type owl:DatatypeProperty;
-    rdfs:subPropertyOf gufo:hasQualityValue;
-    rdfs:label "minuto"@en.
 :convocacaoMediatesJogador rdf:type owl:ObjectProperty;
     rdfs:domain :Convocacao;
     rdfs:range :Jogador;
@@ -187,10 +234,15 @@
     rdfs:domain :Partida;
     rdfs:range :Assistencia;
     rdfs:label "assistencias"@en.
-:disputou rdf:type owl:ObjectProperty;
+:mandante rdf:type owl:ObjectProperty;
     rdfs:domain :Selecao;
     rdfs:range :Partida;
-    rdfs:label "disputou"@en;
+    rdfs:label "mandante"@en;
+    rdfs:subPropertyOf gufo:participatedIn.
+:visitante rdf:type owl:ObjectProperty;
+    rdfs:domain :Selecao;
+    rdfs:range :Partida;
+    rdfs:label "visitante"@en;
     rdfs:subPropertyOf gufo:participatedIn.
 :atuou rdf:type owl:ObjectProperty;
     rdfs:domain :Jogador;

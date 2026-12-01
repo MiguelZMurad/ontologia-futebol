@@ -8,18 +8,21 @@ skinparam backgroundColor white
 hide circle
 package "futebol" {
 class "Pessoa" <<kind>> #FF99A3 {
-  nome : string
+  nomePessoa : string
 }
-class "Selecao" <<kind>> #FF99A3 {
-  nome : string
+class Selecao as "  Selecao  " <<kind>> #FF99A3 {
+  nomeSelecao : string
 }
 class "Convocacao" <<relator>> #99FF99 {
 }
 class "Competicao" <<event>> #FCFCD4 {
-  nome : string
+  nomeCompeticao : string
 }
-class Partida as "      Partida      " <<event>> #FCFCD4 {
+class Partida as "        Partida        " <<event>> #FCFCD4 {
   data : date
+  fase : Fase
+  golsMandante : number
+  golsVisitante : number
 }
 class "Atuacao" <<event>> #FCFCD4 {
   titular : boolean
@@ -28,12 +31,12 @@ class "Atuacao" <<event>> #FCFCD4 {
 class Finalizacao as "  Finalizacao  " <<event>> #FCFCD4 {
   minuto : number
   tempo : TempoDeJogo
+  tipo : TipoFinalizacao
   parteDoCorpo : ParteDoCorpo
   resultado : ResultadoFinalizacao
   xg : number
 }
 class Assistencia as "  Assistencia  " <<event>> #FCFCD4 {
-  minuto : number
 }
 class Jogador as "      Jogador      " <<role>> #FFDADD {
 }
@@ -56,9 +59,14 @@ enum "ParteDoCorpo" <<enum>> {
 }
 enum "ResultadoFinalizacao" <<enum>> {
   Defendida
-  ParaFora
   Bloqueada
-  Trave
+  ParaFora
+}
+enum "TipoFinalizacao" <<enum>> {
+  JogadaCorrida
+  Penalti
+  CobrancaDeFalta
+  Escanteio
 }
 enum "TempoDeJogo" <<enum>> {
   PrimeiroTempo
@@ -66,16 +74,25 @@ enum "TempoDeJogo" <<enum>> {
   PrimeiraProrrogacao
   SegundaProrrogacao
 }
+enum "Fase" <<enum>> {
+  FaseDeGrupos
+  Oitavas
+  Quartas
+  Semifinal
+  DisputaDeTerceiro
+  Final
+}
 }
 "Convocacao" "1..*" -- "1" Jogador 
-"Convocacao" "1..*" -- "1" "Selecao" 
+"Convocacao" "1..*" -- "1" Selecao 
 "Competicao"  *-- "1..*" Partida : <back:WhiteSmoke>partidas</back> >
 Partida  *-- "22..*" "Atuacao" : <back:WhiteSmoke>atuacoes</back> >
 Partida "1" *-- "0..*" Finalizacao : <back:WhiteSmoke>finalizacoes</back> >
 Partida "1" *-- "0..*" Assistencia : <back:WhiteSmoke>assistencias</back> >
 "Pessoa" <|-- Jogador
 Finalizacao <|-- "Gol"
-"Selecao" "2" -- "0..*" Partida : <back:WhiteSmoke>disputou</back> >
+Selecao "1" -- "0..*" Partida : <back:WhiteSmoke>mandante</back> >
+Selecao "1" -- "0..*" Partida : <back:WhiteSmoke>visitante</back> >
 Jogador "1" -- "0..*" "Atuacao" : <back:WhiteSmoke>atuou</back> >
 Jogador "1" -- "0..*" Finalizacao : <back:WhiteSmoke>finalizou</back> >
 Jogador "1" -- "0..*" Assistencia : <back:WhiteSmoke>assistiu</back> >

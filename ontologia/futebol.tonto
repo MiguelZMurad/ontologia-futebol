@@ -2,15 +2,17 @@ package futebol
 
 enum Posicao { Goleiro, Lateral, Zagueiro, Volante, Meia, Ponta, Atacante }
 enum ParteDoCorpo { PeDireito, PeEsquerdo, Cabeca, Outra }
-enum ResultadoFinalizacao { Defendida, ParaFora, Bloqueada, Trave }
+enum ResultadoFinalizacao { Defendida, Bloqueada, ParaFora }
+enum TipoFinalizacao { JogadaCorrida, Penalti, CobrancaDeFalta, Escanteio }
 enum TempoDeJogo { PrimeiroTempo, SegundoTempo, PrimeiraProrrogacao, SegundaProrrogacao }
+enum Fase { FaseDeGrupos, Oitavas, Quartas, Semifinal, DisputaDeTerceiro, Final }
 
 kind Pessoa {
-    nome: string
+    nomePessoa: string
 }
 
 kind Selecao {
-    nome: string
+    nomeSelecao: string
 }
 
 role Jogador specializes Pessoa
@@ -21,12 +23,15 @@ relator Convocacao {
 }
 
 event Competicao {
-    nome: string
+    nomeCompeticao: string
     [1] <o>-- partidas -- [1..*] Partida
 }
 
 event Partida {
     data: date
+    fase: Fase
+    golsMandante: number
+    golsVisitante: number
     [1] <o>-- atuacoes -- [22..*] Atuacao
     [1] <o>-- finalizacoes -- [0..*] Finalizacao
     [1] <o>-- assistencias -- [0..*] Assistencia
@@ -40,6 +45,7 @@ event Atuacao {
 event Finalizacao {
     minuto: number
     tempo: TempoDeJogo
+    tipo: TipoFinalizacao
     parteDoCorpo: ParteDoCorpo
     resultado: ResultadoFinalizacao [0..1]
     xg: number
@@ -47,11 +53,10 @@ event Finalizacao {
 
 event Gol specializes Finalizacao
 
-event Assistencia {
-    minuto: number
-}
+event Assistencia
 
-@participation relation Selecao [2] -- disputou -- [0..*] Partida
+@participation relation Selecao [1] -- mandante -- [0..*] Partida
+@participation relation Selecao [1] -- visitante -- [0..*] Partida
 @participation relation Jogador [1] -- atuou -- [0..*] Atuacao
 @participation relation Jogador [1] -- finalizou -- [0..*] Finalizacao
 @participation relation Jogador [1] -- assistiu -- [0..*] Assistencia

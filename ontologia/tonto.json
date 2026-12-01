@@ -1,0 +1,13 @@
+{
+   "projectName": "futebol",
+   "displayName": "Ontologia de Finalizações no Futebol",
+   "version": "0.1.0",
+   "publisher": "UFES",
+   "license": "MIT",
+   "outFolder": "out",
+   "dependencies": {},
+   "authors": [
+      { "name": "Gustavo Alves Penna Ferreira" },
+      { "name": "Miguel Zon Murad" }
+   ]
+}

@@ -1,0 +1,59 @@
+package futebol
+
+enum Posicao { Goleiro, Lateral, Zagueiro, Volante, Meia, Ponta, Atacante }
+enum ParteDoCorpo { PeDireito, PeEsquerdo, Cabeca, Outra }
+enum ResultadoFinalizacao { Defendida, ParaFora, Bloqueada, Trave }
+enum TempoDeJogo { PrimeiroTempo, SegundoTempo, PrimeiraProrrogacao, SegundaProrrogacao }
+
+kind Pessoa {
+    nome: string
+}
+
+kind Selecao {
+    nome: string
+}
+
+role Jogador specializes Pessoa
+
+relator Convocacao {
+    @mediation [1..*] -- [1] ({ const }) Jogador
+    @mediation [1..*] -- [1] ({ const }) Selecao
+}
+
+event Competicao {
+    nome: string
+    [1] <o>-- partidas -- [1..*] Partida
+}
+
+event Partida {
+    data: date
+    [1] <o>-- atuacoes -- [22..*] Atuacao
+    [1] <o>-- finalizacoes -- [0..*] Finalizacao
+    [1] <o>-- assistencias -- [0..*] Assistencia
+}
+
+event Atuacao {
+    titular: boolean
+    posicao: Posicao [0..1]
+}
+
+event Finalizacao {
+    minuto: number
+    tempo: TempoDeJogo
+    parteDoCorpo: ParteDoCorpo
+    resultado: ResultadoFinalizacao [0..1]
+    xg: number
+}
+
+event Gol specializes Finalizacao
+
+event Assistencia {
+    minuto: number
+}
+
+@participation relation Selecao [2] -- disputou -- [0..*] Partida
+@participation relation Jogador [1] -- atuou -- [0..*] Atuacao
+@participation relation Jogador [1] -- finalizou -- [0..*] Finalizacao
+@participation relation Jogador [1] -- assistiu -- [0..*] Assistencia
+
+relation Assistencia [0..1] -- gerou -- [1] Gol

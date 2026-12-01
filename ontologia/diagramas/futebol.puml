@@ -1,0 +1,83 @@
+@startuml
+set separator none
+skinparam classAttributeIconSize 0
+hide empty members
+skinparam nodesep 65
+skinparam ranksep 80
+skinparam backgroundColor white
+hide circle
+package "futebol" {
+class "Pessoa" <<kind>> #FF99A3 {
+  nome : string
+}
+class "Selecao" <<kind>> #FF99A3 {
+  nome : string
+}
+class "Convocacao" <<relator>> #99FF99 {
+}
+class "Competicao" <<event>> #FCFCD4 {
+  nome : string
+}
+class Partida as "      Partida      " <<event>> #FCFCD4 {
+  data : date
+}
+class "Atuacao" <<event>> #FCFCD4 {
+  titular : boolean
+  posicao : Posicao
+}
+class Finalizacao as "  Finalizacao  " <<event>> #FCFCD4 {
+  minuto : number
+  tempo : TempoDeJogo
+  parteDoCorpo : ParteDoCorpo
+  resultado : ResultadoFinalizacao
+  xg : number
+}
+class Assistencia as "  Assistencia  " <<event>> #FCFCD4 {
+  minuto : number
+}
+class Jogador as "      Jogador      " <<role>> #FFDADD {
+}
+class "Gol" <<event>> #FCFCD4 {
+}
+enum "Posicao" <<enum>> {
+  Goleiro
+  Lateral
+  Zagueiro
+  Volante
+  Meia
+  Ponta
+  Atacante
+}
+enum "ParteDoCorpo" <<enum>> {
+  PeDireito
+  PeEsquerdo
+  Cabeca
+  Outra
+}
+enum "ResultadoFinalizacao" <<enum>> {
+  Defendida
+  ParaFora
+  Bloqueada
+  Trave
+}
+enum "TempoDeJogo" <<enum>> {
+  PrimeiroTempo
+  SegundoTempo
+  PrimeiraProrrogacao
+  SegundaProrrogacao
+}
+}
+"Convocacao" "1..*" -- "1" Jogador 
+"Convocacao" "1..*" -- "1" "Selecao" 
+"Competicao"  *-- "1..*" Partida : <back:WhiteSmoke>partidas</back> >
+Partida  *-- "22..*" "Atuacao" : <back:WhiteSmoke>atuacoes</back> >
+Partida "1" *-- "0..*" Finalizacao : <back:WhiteSmoke>finalizacoes</back> >
+Partida "1" *-- "0..*" Assistencia : <back:WhiteSmoke>assistencias</back> >
+"Pessoa" <|-- Jogador
+Finalizacao <|-- "Gol"
+"Selecao" "2" -- "0..*" Partida : <back:WhiteSmoke>disputou</back> >
+Jogador "1" -- "0..*" "Atuacao" : <back:WhiteSmoke>atuou</back> >
+Jogador "1" -- "0..*" Finalizacao : <back:WhiteSmoke>finalizou</back> >
+Jogador "1" -- "0..*" Assistencia : <back:WhiteSmoke>assistiu</back> >
+Assistencia "0..1" -- "1" "Gol" : <back:WhiteSmoke>gerou</back> >
+@enduml

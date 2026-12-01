@@ -1,0 +1,43 @@
+digraph futebol {
+    graph [rankdir=TB, fontname="Helvetica", nodesep=0.6, ranksep=0.8, label="Ontologia de Finalizações no Futebol (v0.1)", labelloc=t, fontsize=18];
+    node [shape=plain, fontname="Helvetica", fontsize=11];
+    edge [fontname="Helvetica", fontsize=9];
+
+    Pessoa [label=<<table border="1" cellborder="0" bgcolor="#ff9999"><tr><td><i>«kind»</i></td></tr><tr><td><b>Pessoa</b></td></tr><tr><td align="left" border="1" sides="t">nome: string</td></tr></table>>];
+    Jogador [label=<<table border="1" cellborder="0" bgcolor="#ffd9d9"><tr><td><i>«role»</i></td></tr><tr><td><b>Jogador</b></td></tr></table>>];
+    Selecao [label=<<table border="1" cellborder="0" bgcolor="#ff9999"><tr><td><i>«kind»</i></td></tr><tr><td><b>Selecao</b></td></tr><tr><td align="left" border="1" sides="t">nome: string</td></tr></table>>];
+    Convocacao [label=<<table border="1" cellborder="0" bgcolor="#99ff99"><tr><td><i>«relator»</i></td></tr><tr><td><b>Convocacao</b></td></tr></table>>];
+
+    Competicao [label=<<table border="1" cellborder="0" bgcolor="#ffffcc"><tr><td><i>«event»</i></td></tr><tr><td><b>Competicao</b></td></tr><tr><td align="left" border="1" sides="t">nome: string</td></tr></table>>];
+    Partida [label=<<table border="1" cellborder="0" bgcolor="#ffffcc"><tr><td><i>«event»</i></td></tr><tr><td><b>Partida</b></td></tr><tr><td align="left" border="1" sides="t">data: date</td></tr></table>>];
+    Atuacao [label=<<table border="1" cellborder="0" bgcolor="#ffffcc"><tr><td><i>«event»</i></td></tr><tr><td><b>Atuacao</b></td></tr><tr><td align="left" border="1" sides="t">titular: boolean<br align="left"/>posicao: Posicao [0..1]<br align="left"/></td></tr></table>>];
+    Finalizacao [label=<<table border="1" cellborder="0" bgcolor="#ffffcc"><tr><td><i>«event»</i></td></tr><tr><td><b>Finalizacao</b></td></tr><tr><td align="left" border="1" sides="t">minuto: number<br align="left"/>tempo: TempoDeJogo<br align="left"/>parteDoCorpo: ParteDoCorpo<br align="left"/>resultado: ResultadoFinalizacao [0..1]<br align="left"/>xg: number<br align="left"/></td></tr></table>>];
+    Gol [label=<<table border="1" cellborder="0" bgcolor="#ffffcc"><tr><td><i>«event»</i></td></tr><tr><td><b>Gol</b></td></tr></table>>];
+    Assistencia [label=<<table border="1" cellborder="0" bgcolor="#ffffcc"><tr><td><i>«event»</i></td></tr><tr><td><b>Assistencia</b></td></tr><tr><td align="left" border="1" sides="t">minuto: number</td></tr></table>>];
+
+    subgraph cluster_enums {
+        label="Enumerações"; style=dashed; fontsize=11;
+        Posicao [label=<<table border="1" cellborder="0" bgcolor="#eeeeee"><tr><td><i>«enumeration»</i></td></tr><tr><td><b>Posicao</b></td></tr><tr><td align="left" border="1" sides="t">Goleiro, Lateral, Zagueiro, Volante,<br align="left"/>Meia, Ponta, Atacante<br align="left"/></td></tr></table>>];
+        ParteDoCorpo [label=<<table border="1" cellborder="0" bgcolor="#eeeeee"><tr><td><i>«enumeration»</i></td></tr><tr><td><b>ParteDoCorpo</b></td></tr><tr><td align="left" border="1" sides="t">PeDireito, PeEsquerdo, Cabeca, Outra</td></tr></table>>];
+        ResultadoFinalizacao [label=<<table border="1" cellborder="0" bgcolor="#eeeeee"><tr><td><i>«enumeration»</i></td></tr><tr><td><b>ResultadoFinalizacao</b></td></tr><tr><td align="left" border="1" sides="t">Defendida, ParaFora, Bloqueada, Trave</td></tr></table>>];
+        TempoDeJogo [label=<<table border="1" cellborder="0" bgcolor="#eeeeee"><tr><td><i>«enumeration»</i></td></tr><tr><td><b>TempoDeJogo</b></td></tr><tr><td align="left" border="1" sides="t">PrimeiroTempo, SegundoTempo,<br align="left"/>PrimeiraProrrogacao, SegundaProrrogacao<br align="left"/></td></tr></table>>];
+    }
+
+    Jogador -> Pessoa [arrowhead=empty];
+    Gol -> Finalizacao [arrowhead=empty];
+
+    Convocacao -> Jogador [label="«mediation»", taillabel="1..*", headlabel="1 {const}"];
+    Convocacao -> Selecao [label="«mediation»", taillabel="1..*", headlabel="1 {const}"];
+
+    Competicao -> Partida [dir=back, arrowtail=diamond, taillabel="1", headlabel="1..*", label="partidas"];
+    Partida -> Atuacao [dir=back, arrowtail=diamond, taillabel="1", headlabel="22..*", label="atuacoes"];
+    Partida -> Finalizacao [dir=back, arrowtail=diamond, taillabel="1", headlabel="0..*", label="finalizacoes"];
+    Partida -> Assistencia [dir=back, arrowtail=diamond, taillabel="1", headlabel="0..*", label="assistencias"];
+
+    Selecao -> Partida [label="«participation»\ndisputou", taillabel="2", headlabel="0..*", style=dashed, arrowhead=none];
+    Jogador -> Atuacao [label="«participation»\natuou", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
+    Jogador -> Finalizacao [label="«participation»\nfinalizou", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
+    Jogador -> Assistencia [label="«participation»\nassistiu", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
+
+    Assistencia -> Gol [label="gerou", taillabel="0..1", headlabel="1", arrowhead=none];
+}

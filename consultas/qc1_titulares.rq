@@ -1,0 +1,19 @@
+PREFIX of:   <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# QC1: Quais jogadores foram titulares de uma equipe em uma partida e em que posição?
+# Exemplo: titulares da Argentina na final.
+SELECT ?jogador ?posicao
+WHERE {
+  ?partida of:Partida.fase of:Fase.Final ;
+           of:Partida.hasEventProperPartAtuacao ?atuacao .
+  ?atuacao of:Atuacao.titular true ;
+           of:Atuacao.posicao ?pos .
+  ?pos rdfs:label ?posicao .
+  ?pessoa of:Pessoa.atuou ?atuacao ;
+          of:Pessoa.nomePessoa ?jogador .
+  ?convocacao of:Convocacao.mediatesJogador ?pessoa ;
+              of:Convocacao.mediatesSelecao ?selecao .
+  ?selecao of:Selecao.nomeSelecao "Argentina" .
+}
+ORDER BY ?posicao ?jogador

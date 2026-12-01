@@ -1,0 +1,19 @@
+PREFIX of:   <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# QC4: Quem deu a assistência de cada gol?
+# Exemplo: gols da final, com a assistência quando houver.
+SELECT ?minuto ?autor ?assistente
+WHERE {
+  ?partida of:Partida.fase of:Fase.Final ;
+           of:Partida.hasEventProperPartFinalizacao ?gol .
+  ?gol a of:Gol ;
+       of:Finalizacao.minuto ?minuto .
+  ?autorP of:Pessoa.finalizou ?gol ;
+          of:Pessoa.nomePessoa ?autor .
+  OPTIONAL {
+    ?assistP of:Pessoa.assistiu ?gol ;
+             of:Pessoa.nomePessoa ?assistente .
+  }
+}
+ORDER BY ?minuto

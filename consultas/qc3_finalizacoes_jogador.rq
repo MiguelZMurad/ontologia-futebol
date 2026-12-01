@@ -1,0 +1,19 @@
+PREFIX of:   <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# QC3: Quais finalizações um jogador fez, com que parte do corpo e qual foi o resultado?
+# Exemplo: finalizações de Kylian Mbappé.
+SELECT ?partida ?minuto ?parteDoCorpo ?resultado ?xg
+WHERE {
+  ?pessoa of:Pessoa.nomePessoa "Kylian Mbappé" ;
+          of:Pessoa.finalizou ?f .
+  ?p of:Partida.hasEventProperPartFinalizacao ?f ;
+     rdfs:label ?partida .
+  ?f of:Finalizacao.minuto ?minuto ;
+     of:Finalizacao.xg ?xg ;
+     of:Finalizacao.parteDoCorpo/rdfs:label ?parteDoCorpo .
+  OPTIONAL { ?f of:Finalizacao.resultado/rdfs:label ?res }
+  OPTIONAL { ?f a of:Gol . BIND("Gol" AS ?gol) }
+  BIND(COALESCE(?gol, ?res) AS ?resultado)
+}
+ORDER BY ?partida ?minuto

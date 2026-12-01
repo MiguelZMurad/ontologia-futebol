@@ -1,0 +1,15 @@
+PREFIX of:   <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# QC6: Em que tempo de jogo saíram os gols de uma equipe?
+# Exemplo: gols da Argentina na Copa, por tempo de jogo.
+SELECT ?tempo (COUNT(?gol) AS ?gols)
+WHERE {
+  ?gol a of:Gol ;
+       of:Finalizacao.tempo/rdfs:label ?tempo .
+  ?autor of:Pessoa.finalizou ?gol .
+  ?convocacao of:Convocacao.mediatesJogador ?autor ;
+              of:Convocacao.mediatesSelecao/of:Selecao.nomeSelecao "Argentina" .
+}
+GROUP BY ?tempo
+ORDER BY DESC(?gols)

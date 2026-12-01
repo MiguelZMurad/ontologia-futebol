@@ -1,0 +1,16 @@
+PREFIX of:   <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# QC7: Qual a soma de xG de uma equipe em uma partida, comparada aos gols marcados?
+# Exemplo: as duas seleções na final.
+SELECT ?selecao (ROUND(SUM(?xg) * 100) / 100 AS ?xgTotal) (COUNT(?gol) AS ?gols)
+WHERE {
+  ?partida of:Partida.fase of:Fase.Final ;
+           of:Partida.hasEventProperPartFinalizacao ?f .
+  ?f of:Finalizacao.xg ?xg .
+  OPTIONAL { ?f a of:Gol . BIND(?f AS ?gol) }
+  ?autor of:Pessoa.finalizou ?f .
+  ?convocacao of:Convocacao.mediatesJogador ?autor ;
+              of:Convocacao.mediatesSelecao/of:Selecao.nomeSelecao ?selecao .
+}
+GROUP BY ?selecao

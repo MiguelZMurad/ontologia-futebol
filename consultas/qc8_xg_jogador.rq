@@ -1,0 +1,14 @@
+PREFIX of:   <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# QC8: Qual jogador acumulou mais xG na competição e quantos gols ele marcou?
+SELECT ?jogador (ROUND(SUM(?xg) * 100) / 100 AS ?xgTotal) (COUNT(?gol) AS ?gols)
+WHERE {
+  ?pessoa of:Pessoa.nomePessoa ?jogador ;
+          of:Pessoa.finalizou ?f .
+  ?f of:Finalizacao.xg ?xg .
+  OPTIONAL { ?f a of:Gol . BIND(?f AS ?gol) }
+}
+GROUP BY ?jogador
+ORDER BY DESC(?xgTotal)
+LIMIT 10

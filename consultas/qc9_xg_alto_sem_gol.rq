@@ -1,0 +1,17 @@
+PREFIX of:   <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# QC9: Quais finalizações com xG alto (acima de 0,3) não resultaram em gol?
+SELECT ?jogador ?partida ?minuto ?xg ?resultado
+WHERE {
+  ?f of:Finalizacao.xg ?xg ;
+     of:Finalizacao.minuto ?minuto ;
+     of:Finalizacao.resultado/rdfs:label ?resultado .
+  FILTER(?xg > 0.3)
+  ?pessoa of:Pessoa.finalizou ?f ;
+          of:Pessoa.nomePessoa ?jogador .
+  ?p of:Partida.hasEventProperPartFinalizacao ?f ;
+     rdfs:label ?partida .
+}
+ORDER BY DESC(?xg)
+LIMIT 15

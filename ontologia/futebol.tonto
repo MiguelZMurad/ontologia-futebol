@@ -1,4 +1,10 @@
-package futebol
+/// Ontologia de finalizações em partidas de futebol, do ponto de vista da análise de desempenho.
+/// @label Ontologia de Finalizações no Futebol
+/// @namespace https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol#
+/// @version 0.3.0
+/// @creator Gustavo Alves Penna Ferreira
+/// @creator Miguel Zon Murad
+ontology futebol
 
 enum Posicao { Goleiro, Lateral, Zagueiro, Volante, Meia, Ponta, Atacante }
 enum ParteDoCorpo { PeDireito, PeEsquerdo, Cabeca, Outra }
@@ -7,58 +13,62 @@ enum TipoFinalizacao { JogadaCorrida, Penalti, CobrancaDeFalta, Escanteio }
 enum TempoDeJogo { PrimeiroTempo, SegundoTempo, PrimeiraProrrogacao, SegundaProrrogacao }
 enum Fase { FaseDeGrupos, Oitavas, Quartas, Semifinal, DisputaDeTerceiro, Final }
 
+/// Uma pessoa, no sentido comum.
 kind Pessoa {
     nomePessoa: string
 }
 
+/// A equipe que representa um país.
 kind Selecao {
     nomeSelecao: string
 }
 
+/// Uma pessoa enquanto está convocada por uma seleção.
 role Jogador specializes Pessoa
 
+/// O vínculo entre um jogador e a seleção que o convocou.
 relator Convocacao {
-    @mediation [1..*] -- [1] ({ const }) Jogador
-    @mediation [1..*] -- [1] ({ const }) Selecao
+    @mediation [1..*] -- [1] (const) Jogador
+    @mediation [1..*] -- [1] (const) Selecao
 }
 
+/// Uma edição de um campeonato, como a Copa do Mundo de 2022.
 event Competicao {
-    nomeCompeticao: string
-    [1] <o>-- partidas -- [1..*] Partida
+    nomeCompeticao: const string
+    @structural (const) [1] <>-- [2..*] (const) Partida
 }
 
+/// Um jogo entre duas seleções.
 event Partida {
-    data: date
-    fase: Fase
-    golsMandante: number
-    golsVisitante: number
-    [1] <o>-- atuacoes -- [22..*] Atuacao
-    [1] <o>-- finalizacoes -- [0..*] Finalizacao
-    [1] <o>-- assistencias -- [0..*] Assistencia
+    data: const date
+    fase: const Fase
+    golsMandante: const number
+    golsVisitante: const number
+    @participational (const) [1] <>-- [22..*] (const) Atuacao
+    @structural (const) [1] <>-- [0..*] (const) Finalizacao
 }
 
+/// A parte de uma partida que cabe a um jogador: do momento em que entrou em campo até sair ou o jogo acabar.
 event Atuacao {
-    titular: boolean
-    posicao: Posicao [0..1]
+    titular: const boolean
+    posicao: const Posicao [0..1]
 }
 
+/// Um chute ou cabeceio em direção ao gol.
 event Finalizacao {
-    minuto: number
-    tempo: TempoDeJogo
-    tipo: TipoFinalizacao
-    parteDoCorpo: ParteDoCorpo
-    resultado: ResultadoFinalizacao [0..1]
-    xg: number
+    minuto: const number
+    tempo: const TempoDeJogo
+    tipo: const TipoFinalizacao
+    parteDoCorpo: const ParteDoCorpo
+    resultado: const ResultadoFinalizacao [0..1]
+    xg: const number
 }
 
-event Gol specializes Finalizacao
+/// Uma finalização que terminou em gol.
+subkind Gol specializes Finalizacao
 
-event Assistencia
-
-@participation relation Selecao [1] -- mandante -- [0..*] Partida
-@participation relation Selecao [1] -- visitante -- [0..*] Partida
-@participation relation Jogador [1] -- atuou -- [0..*] Atuacao
-@participation relation Jogador [1] -- finalizou -- [0..*] Finalizacao
-@participation relation Jogador [1] -- assistiu -- [0..*] Assistencia
-
-relation Assistencia [0..1] -- gerou -- [1] Gol
+@participation relation Selecao (const) [1] -- jogouComoMandante -- [0..*] (addOnly) Partida
+@participation relation Selecao (const) [1] -- jogouComoVisitante -- [0..*] (addOnly) Partida
+@participation relation Pessoa (const) [1] -- atuou -- [0..*] (addOnly) Atuacao
+@participation relation Pessoa (const) [1] -- finalizou -- [0..*] (addOnly) Finalizacao
+@participation relation Pessoa (const) [0..1] -- assistiu -- [0..*] (addOnly) Gol

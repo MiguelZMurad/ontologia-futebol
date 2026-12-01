@@ -1,0 +1,630 @@
+# Written by `tonto gufo` from the tonto ontology futebol.
+# Change the model and export it again, rather than this file.
+
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix futebol: <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol#> .
+
+<https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> a owl:Ontology ;
+    rdfs:label "Ontologia de Finalizações no Futebol" ;
+    rdfs:comment "Ontologia de finalizações em partidas de futebol, do ponto de vista da análise de desempenho." ;
+    owl:imports <http://purl.org/nemo/gufo#> ;
+    dcterms:description "Ontologia de finalizações em partidas de futebol, do ponto de vista da análise de desempenho." ;
+    dcterms:title "Ontologia de Finalizações no Futebol" ;
+    owl:versionInfo "0.3.0" ;
+    dcterms:creator "Gustavo Alves Penna Ferreira", "Miguel Zon Murad" ;
+    vann:preferredNamespacePrefix "futebol" ;
+    vann:preferredNamespaceUri "https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol#" .
+
+futebol:Posicao a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Posicao" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              futebol:Posicao.Atacante
+                              futebol:Posicao.Goleiro
+                              futebol:Posicao.Lateral
+                              futebol:Posicao.Meia
+                              futebol:Posicao.Ponta
+                              futebol:Posicao.Volante
+                              futebol:Posicao.Zagueiro
+                          ) ] .
+
+futebol:Posicao.Goleiro a owl:NamedIndividual, futebol:Posicao ;
+    rdfs:label "Goleiro" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:Posicao.Lateral a owl:NamedIndividual, futebol:Posicao ;
+    rdfs:label "Lateral" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:Posicao.Zagueiro a owl:NamedIndividual, futebol:Posicao ;
+    rdfs:label "Zagueiro" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:Posicao.Volante a owl:NamedIndividual, futebol:Posicao ;
+    rdfs:label "Volante" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:Posicao.Meia a owl:NamedIndividual, futebol:Posicao ;
+    rdfs:label "Meia" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:Posicao.Ponta a owl:NamedIndividual, futebol:Posicao ;
+    rdfs:label "Ponta" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:Posicao.Atacante a owl:NamedIndividual, futebol:Posicao ;
+    rdfs:label "Atacante" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        futebol:Posicao.Atacante
+        futebol:Posicao.Goleiro
+        futebol:Posicao.Lateral
+        futebol:Posicao.Meia
+        futebol:Posicao.Ponta
+        futebol:Posicao.Volante
+        futebol:Posicao.Zagueiro
+    ) .
+
+futebol:ParteDoCorpo a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "ParteDoCorpo" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              futebol:ParteDoCorpo.Cabeca
+                              futebol:ParteDoCorpo.Outra
+                              futebol:ParteDoCorpo.PeDireito
+                              futebol:ParteDoCorpo.PeEsquerdo
+                          ) ] .
+
+futebol:ParteDoCorpo.PeDireito a owl:NamedIndividual, futebol:ParteDoCorpo ;
+    rdfs:label "PeDireito" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:ParteDoCorpo.PeEsquerdo a owl:NamedIndividual, futebol:ParteDoCorpo ;
+    rdfs:label "PeEsquerdo" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:ParteDoCorpo.Cabeca a owl:NamedIndividual, futebol:ParteDoCorpo ;
+    rdfs:label "Cabeca" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:ParteDoCorpo.Outra a owl:NamedIndividual, futebol:ParteDoCorpo ;
+    rdfs:label "Outra" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        futebol:ParteDoCorpo.Cabeca
+        futebol:ParteDoCorpo.Outra
+        futebol:ParteDoCorpo.PeDireito
+        futebol:ParteDoCorpo.PeEsquerdo
+    ) .
+
+futebol:ResultadoFinalizacao a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "ResultadoFinalizacao" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              futebol:ResultadoFinalizacao.Bloqueada
+                              futebol:ResultadoFinalizacao.Defendida
+                              futebol:ResultadoFinalizacao.ParaFora
+                          ) ] .
+
+futebol:ResultadoFinalizacao.Defendida a owl:NamedIndividual, futebol:ResultadoFinalizacao ;
+    rdfs:label "Defendida" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:ResultadoFinalizacao.Bloqueada a owl:NamedIndividual, futebol:ResultadoFinalizacao ;
+    rdfs:label "Bloqueada" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:ResultadoFinalizacao.ParaFora a owl:NamedIndividual, futebol:ResultadoFinalizacao ;
+    rdfs:label "ParaFora" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        futebol:ResultadoFinalizacao.Bloqueada
+        futebol:ResultadoFinalizacao.Defendida
+        futebol:ResultadoFinalizacao.ParaFora
+    ) .
+
+futebol:TipoFinalizacao a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "TipoFinalizacao" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              futebol:TipoFinalizacao.CobrancaDeFalta
+                              futebol:TipoFinalizacao.Escanteio
+                              futebol:TipoFinalizacao.JogadaCorrida
+                              futebol:TipoFinalizacao.Penalti
+                          ) ] .
+
+futebol:TipoFinalizacao.JogadaCorrida a owl:NamedIndividual, futebol:TipoFinalizacao ;
+    rdfs:label "JogadaCorrida" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:TipoFinalizacao.Penalti a owl:NamedIndividual, futebol:TipoFinalizacao ;
+    rdfs:label "Penalti" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:TipoFinalizacao.CobrancaDeFalta a owl:NamedIndividual, futebol:TipoFinalizacao ;
+    rdfs:label "CobrancaDeFalta" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:TipoFinalizacao.Escanteio a owl:NamedIndividual, futebol:TipoFinalizacao ;
+    rdfs:label "Escanteio" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        futebol:TipoFinalizacao.CobrancaDeFalta
+        futebol:TipoFinalizacao.Escanteio
+        futebol:TipoFinalizacao.JogadaCorrida
+        futebol:TipoFinalizacao.Penalti
+    ) .
+
+futebol:TempoDeJogo a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "TempoDeJogo" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              futebol:TempoDeJogo.PrimeiraProrrogacao
+                              futebol:TempoDeJogo.PrimeiroTempo
+                              futebol:TempoDeJogo.SegundaProrrogacao
+                              futebol:TempoDeJogo.SegundoTempo
+                          ) ] .
+
+futebol:TempoDeJogo.PrimeiroTempo a owl:NamedIndividual, futebol:TempoDeJogo ;
+    rdfs:label "PrimeiroTempo" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:TempoDeJogo.SegundoTempo a owl:NamedIndividual, futebol:TempoDeJogo ;
+    rdfs:label "SegundoTempo" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:TempoDeJogo.PrimeiraProrrogacao a owl:NamedIndividual, futebol:TempoDeJogo ;
+    rdfs:label "PrimeiraProrrogacao" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:TempoDeJogo.SegundaProrrogacao a owl:NamedIndividual, futebol:TempoDeJogo ;
+    rdfs:label "SegundaProrrogacao" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        futebol:TempoDeJogo.PrimeiraProrrogacao
+        futebol:TempoDeJogo.PrimeiroTempo
+        futebol:TempoDeJogo.SegundaProrrogacao
+        futebol:TempoDeJogo.SegundoTempo
+    ) .
+
+futebol:Fase a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Fase" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              futebol:Fase.DisputaDeTerceiro
+                              futebol:Fase.FaseDeGrupos
+                              futebol:Fase.Final
+                              futebol:Fase.Oitavas
+                              futebol:Fase.Quartas
+                              futebol:Fase.Semifinal
+                          ) ] .
+
+futebol:Fase.FaseDeGrupos a owl:NamedIndividual, futebol:Fase ;
+    rdfs:label "FaseDeGrupos" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:Fase.Oitavas a owl:NamedIndividual, futebol:Fase ;
+    rdfs:label "Oitavas" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:Fase.Quartas a owl:NamedIndividual, futebol:Fase ;
+    rdfs:label "Quartas" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:Fase.Semifinal a owl:NamedIndividual, futebol:Fase ;
+    rdfs:label "Semifinal" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:Fase.DisputaDeTerceiro a owl:NamedIndividual, futebol:Fase ;
+    rdfs:label "DisputaDeTerceiro" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+futebol:Fase.Final a owl:NamedIndividual, futebol:Fase ;
+    rdfs:label "Final" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        futebol:Fase.DisputaDeTerceiro
+        futebol:Fase.FaseDeGrupos
+        futebol:Fase.Final
+        futebol:Fase.Oitavas
+        futebol:Fase.Quartas
+        futebol:Fase.Semifinal
+    ) .
+
+futebol:Pessoa a owl:Class, gufo:Kind ;
+    rdfs:label "Pessoa" ;
+    rdfs:comment "Uma pessoa, no sentido comum." ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Pessoa.nomePessoa ;
+          owl:minCardinality "1"^^xsd:nonNegativeInteger ] .
+
+futebol:Selecao a owl:Class, gufo:Kind ;
+    rdfs:label "Selecao" ;
+    rdfs:comment "A equipe que representa um país." ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Selecao.nomeSelecao ;
+          owl:minCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf futebol:Convocacao.mediatesSelecao ] ;
+          owl:someValuesFrom futebol:Convocacao ] .
+
+futebol:Jogador a owl:Class, gufo:Role ;
+    rdfs:label "Jogador" ;
+    rdfs:comment "Uma pessoa enquanto está convocada por uma seleção." ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf
+        futebol:Pessoa,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf futebol:Convocacao.mediatesJogador ] ;
+          owl:someValuesFrom futebol:Convocacao ] .
+
+futebol:Convocacao a owl:Class, gufo:Kind ;
+    rdfs:label "Convocacao" ;
+    rdfs:comment "O vínculo entre um jogador e a seleção que o convocou." ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf
+        gufo:Relator,
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Convocacao.mediatesJogador ;
+          owl:onClass futebol:Jogador ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Convocacao.mediatesSelecao ;
+          owl:onClass futebol:Selecao ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+futebol:Competicao a owl:Class, gufo:EventType ;
+    rdfs:label "Competicao" ;
+    rdfs:comment "Uma edição de um campeonato, como a Copa do Mundo de 2022." ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf
+        gufo:Event,
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Competicao.nomeCompeticao ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Competicao.hasEventProperPartPartida ;
+          owl:onClass futebol:Partida ;
+          owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ] .
+
+futebol:Partida a owl:Class, gufo:EventType ;
+    rdfs:label "Partida" ;
+    rdfs:comment "Um jogo entre duas seleções." ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf
+        gufo:Event,
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Partida.data ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Partida.fase ;
+          owl:onClass futebol:Fase ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Partida.golsMandante ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Partida.golsVisitante ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf futebol:Competicao.hasEventProperPartPartida ] ;
+          owl:onClass futebol:Competicao ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Partida.hasEventProperPartAtuacao ;
+          owl:onClass futebol:Atuacao ;
+          owl:minQualifiedCardinality "22"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf futebol:Selecao.jogouComoMandante ] ;
+          owl:onClass futebol:Selecao ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf futebol:Selecao.jogouComoVisitante ] ;
+          owl:onClass futebol:Selecao ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf gufo:participatedIn ] ;
+          owl:onClass futebol:Pessoa ;
+          owl:minQualifiedCardinality "22"^^xsd:nonNegativeInteger ] .
+
+futebol:Atuacao a owl:Class, gufo:EventType ;
+    rdfs:label "Atuacao" ;
+    rdfs:comment "A parte de uma partida que cabe a um jogador: do momento em que entrou em campo até sair ou o jogo acabar." ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf
+        gufo:Event,
+        gufo:Participation,
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Atuacao.titular ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Atuacao.posicao ;
+          owl:onClass futebol:Posicao ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf futebol:Partida.hasEventProperPartAtuacao ] ;
+          owl:onClass futebol:Partida ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf futebol:Pessoa.atuou ] ;
+          owl:onClass futebol:Pessoa ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+futebol:Finalizacao a owl:Class, gufo:EventType ;
+    rdfs:label "Finalizacao" ;
+    rdfs:comment "Um chute ou cabeceio em direção ao gol." ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf
+        gufo:Event,
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Finalizacao.minuto ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Finalizacao.tempo ;
+          owl:onClass futebol:TempoDeJogo ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Finalizacao.tipo ;
+          owl:onClass futebol:TipoFinalizacao ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Finalizacao.parteDoCorpo ;
+          owl:onClass futebol:ParteDoCorpo ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Finalizacao.resultado ;
+          owl:onClass futebol:ResultadoFinalizacao ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty futebol:Finalizacao.xg ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf futebol:Partida.hasEventProperPartFinalizacao ] ;
+          owl:onClass futebol:Partida ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf futebol:Pessoa.finalizou ] ;
+          owl:onClass futebol:Pessoa ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+futebol:Gol a owl:Class, gufo:EventType ;
+    rdfs:label "Gol" ;
+    rdfs:comment "Uma finalização que terminou em gol." ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:subClassOf
+        futebol:Finalizacao,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf futebol:Pessoa.assistiu ] ;
+          owl:onClass futebol:Pessoa ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+futebol:Pessoa.nomePessoa a owl:DatatypeProperty ;
+    rdfs:label "nomePessoa" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Pessoa ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+futebol:Selecao.nomeSelecao a owl:DatatypeProperty ;
+    rdfs:label "nomeSelecao" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Selecao ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+futebol:Competicao.nomeCompeticao a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "nomeCompeticao" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Competicao ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+futebol:Partida.data a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "data" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Partida ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+futebol:Partida.fase a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "fase" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Partida ;
+    rdfs:range futebol:Fase ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+futebol:Partida.golsMandante a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "golsMandante" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Partida ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+futebol:Partida.golsVisitante a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "golsVisitante" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Partida ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+futebol:Atuacao.titular a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "titular" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Atuacao ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+futebol:Atuacao.posicao a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "posicao" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Atuacao ;
+    rdfs:range futebol:Posicao ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+futebol:Finalizacao.minuto a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "minuto" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Finalizacao ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+futebol:Finalizacao.tempo a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "tempo" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Finalizacao ;
+    rdfs:range futebol:TempoDeJogo ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+futebol:Finalizacao.tipo a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "tipo" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Finalizacao ;
+    rdfs:range futebol:TipoFinalizacao ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+futebol:Finalizacao.parteDoCorpo a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "parteDoCorpo" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Finalizacao ;
+    rdfs:range futebol:ParteDoCorpo ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+futebol:Finalizacao.resultado a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "resultado" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Finalizacao ;
+    rdfs:range futebol:ResultadoFinalizacao ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+futebol:Finalizacao.xg a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "xg" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Finalizacao ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+futebol:Convocacao.mediatesJogador a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "Convocacao.mediatesJogador" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Convocacao ;
+    rdfs:range futebol:Jogador ;
+    rdfs:subPropertyOf gufo:mediates .
+
+futebol:Convocacao.mediatesSelecao a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "Convocacao.mediatesSelecao" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Convocacao ;
+    rdfs:range futebol:Selecao ;
+    rdfs:subPropertyOf gufo:mediates .
+
+futebol:Competicao.hasEventProperPartPartida a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "Competicao.hasEventProperPartPartida" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Competicao ;
+    rdfs:range futebol:Partida ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isEventProperPartOf ] .
+
+futebol:Partida.hasEventProperPartAtuacao a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "Partida.hasEventProperPartAtuacao" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Partida ;
+    rdfs:range futebol:Atuacao ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isEventProperPartOf ] .
+
+futebol:Partida.hasEventProperPartFinalizacao a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "Partida.hasEventProperPartFinalizacao" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Partida ;
+    rdfs:range futebol:Finalizacao ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isEventProperPartOf ] .
+
+futebol:Selecao.jogouComoMandante a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "jogouComoMandante" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Selecao ;
+    rdfs:range futebol:Partida ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+futebol:Selecao.jogouComoVisitante a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "jogouComoVisitante" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Selecao ;
+    rdfs:range futebol:Partida ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+futebol:Pessoa.atuou a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "atuou" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Pessoa ;
+    rdfs:range futebol:Atuacao ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+futebol:Pessoa.finalizou a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "finalizou" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Pessoa ;
+    rdfs:range futebol:Finalizacao ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+futebol:Pessoa.assistiu a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "assistiu" ;
+    rdfs:isDefinedBy <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebol> ;
+    rdfs:domain futebol:Pessoa ;
+    rdfs:range futebol:Gol ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        futebol:Atuacao
+        futebol:Competicao
+        futebol:Convocacao
+        futebol:Finalizacao
+        futebol:Partida
+        futebol:Pessoa
+        futebol:Selecao
+    ) .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+
+vann:preferredNamespaceUri a owl:AnnotationProperty .

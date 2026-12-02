@@ -65,6 +65,17 @@ def ler(pasta, nome):
         return list(csv.DictReader(f))
 
 
+def contar_objetos(o):
+    """Conta os objetos de uma lista Turtle "a, b, c", ignorando vírgulas dentro de textos."""
+    n, dentro = 1, False
+    for i, ch in enumerate(o):
+        if ch == '"' and (i == 0 or o[i - 1] != "\\"):
+            dentro = not dentro
+        elif ch == "," and not dentro:
+            n += 1
+    return n
+
+
 class Escritor:
     """Acumula as triplas agrupadas por sujeito e escreve o arquivo Turtle."""
 
@@ -79,7 +90,7 @@ class Escritor:
             if o is None or o == "":
                 continue
             linhas.append(f"    {p} {o}")
-            self.triplas += 1
+            self.triplas += contar_objetos(o)
         self.blocos.append(" ;\n".join(linhas) + " .\n")
 
     def salvar(self, caminho, cabecalho):

@@ -4,7 +4,7 @@ Ontologia de referência em Tonto (OntoUML) sobre finalizações, gols e assist�
 em partidas de futebol, com grafo de conhecimento populado a partir de dados reais.
 Trabalho da disciplina Ontologias e Grafos de Conhecimento (UFES, 2026/2).
 
-Autores: Miguel Murad e Gustavo
+Autores: Miguel Murad e Gustavo Penna
 
 ## Estrutura
 

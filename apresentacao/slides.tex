@@ -1,0 +1,532 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[brazilian]{babel}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{listings}
+\graphicspath{{figuras/}}
+
+\usetheme{Madrid}
+\definecolor{azulmarinho}{RGB}{12,37,88}
+\definecolor{azulbloco}{RGB}{22,84,124}
+\definecolor{lilas}{RGB}{233,233,245}
+\definecolor{verdebloco}{RGB}{88,163,145}
+\definecolor{verdeclaro}{RGB}{229,243,237}
+\definecolor{laranja}{RGB}{217,98,43}
+\setbeamercolor{structure}{fg=azulmarinho}
+\setbeamercolor{palette primary}{bg=azulmarinho,fg=white}
+\setbeamercolor{palette secondary}{bg=azulmarinho,fg=white}
+\setbeamercolor{palette tertiary}{bg=azulmarinho,fg=white}
+\setbeamercolor{frametitle}{bg=azulmarinho,fg=white}
+\setbeamercolor{title}{bg=azulmarinho,fg=white}
+\setbeamercolor{block title}{bg=azulbloco,fg=white}
+\setbeamercolor{block body}{bg=lilas,fg=black}
+\setbeamercolor{block title example}{bg=verdebloco,fg=white}
+\setbeamercolor{block body example}{bg=verdeclaro,fg=black}
+\setbeamercolor{itemize item}{fg=black}
+\setbeamercolor{itemize subitem}{fg=black}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \hfill\usebeamerfont{page number in head/foot}\insertframenumber{} / \inserttotalframenumber\hspace*{3mm}\vspace*{2mm}}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{azulbloco}\bfseries,
+  commentstyle=\color{gray},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  backgroundcolor=\color{lilas},
+  frame=none,
+  xleftmargin=2mm, xrightmargin=2mm,
+  aboveskip=1mm, belowskip=1mm,
+}
+\lstdefinelanguage{sparql}{
+  morekeywords={PREFIX,SELECT,WHERE,OPTIONAL,FILTER,NOT,EXISTS,BIND,AS,GROUP,BY,ORDER,DESC,LIMIT,SUM,COUNT,ROUND,a},
+  sensitive=true, morecomment=[l]{\#}, morestring=[b]",
+}
+\lstdefinelanguage{tonto}{
+  morekeywords={event,subkind,specializes,relation,const,addOnly,number},
+  sensitive=true, morecomment=[l]{//},
+}
+\lstdefinelanguage{turtle}{
+  morekeywords={a},
+  sensitive=true, morecomment=[l]{\#}, morestring=[b]",
+}
+
+\tikzset{
+  etapa/.style={draw=azulmarinho, fill=lilas, rounded corners=2pt, align=center, font=\small, minimum height=11mm, inner sep=4pt},
+  seta/.style={->, thick, azulmarinho},
+}
+
+\title{Ontologia de Finalizações no Futebol}
+\subtitle{Da modelagem em OntoUML a um grafo da Copa do Mundo de 2022}
+\author{Gustavo Penna \and Miguel Zon Murad}
+\institute{Departamento de Informática\\UFES\\Ontologias e Grafos de Conhecimento 2026/2}
+\date{Prof. João Paulo A. Almeida}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Roteiro}
+\begin{enumerate}
+\item Contexto e escopo
+\item Questões de competência e fontes
+\item A ontologia
+\item Do modelo aos dados
+\item Consultas
+\item Conclusões
+\end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------- contexto
+\begin{frame}{Contexto}
+\begin{itemize}
+\item Análise de desempenho: estudar o que cada jogador e cada equipe fez em campo, para preparar treinos, jogos e contratações
+\item Os dados vêm de fontes diferentes:
+  \begin{itemize}
+  \item provedores de eventos, como StatsBomb e Opta
+  \item marcações feitas pelos analistas em vídeo
+  \item planilhas do próprio clube
+  \end{itemize}
+\item Cada fonte usa seus próprios nomes e categorias, e isso dificulta juntar e comparar os dados
+\end{itemize}
+\vspace{2mm}
+\begin{columns}[t]
+\begin{column}{0.48\textwidth}
+\begin{block}{Proposta}
+Uma ontologia de referência com um vocabulário comum e um grafo de conhecimento com dados reais
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Usuários}
+Analistas de desempenho, comissões técnicas, olheiros e jornalistas que trabalham com dados
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Escopo: finalizações e xG}
+\begin{columns}[t]
+\begin{column}{0.48\textwidth}
+\textbf{Dentro do escopo}
+\begin{itemize}
+\item Competição, partidas e seleções
+\item Jogadores e convocações
+\item Escalação: titular e posição
+\item Finalizações: minuto, tipo, parte do corpo, resultado e xG
+\item Gols e assistências
+\end{itemize}
+\vspace{2mm}
+\textbf{Fora do escopo}
+\begin{itemize}
+\item Passes, faltas, cartões e substituições
+\item Classificação e dados físicos
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{xG (gols esperados)}
+\begin{itemize}
+\item Probabilidade, entre 0 e 1, de uma finalização virar gol
+\item Calculado pelo provedor a partir da distância, do ângulo e do tipo de jogada
+\item Somando o xG, dá para ver se alguém marcou mais ou menos do que as chances indicavam
+\end{itemize}
+\end{block}
+\vspace{1mm}
+{\small Na proposta também havia substituições, faltas e cartões. Reduzimos o escopo para implementar com dados reais.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- qcs
+\begin{frame}{Questões de competência}
+\begin{description}[QC9]
+\item[QC1] Quais jogadores foram titulares de uma equipe em uma partida e em que posição?
+\item[QC3] Quais finalizações um jogador fez, com que parte do corpo e qual foi o resultado?
+\item[QC4] Quem deu a assistência de cada gol?
+\item[QC6] Em que tempo de jogo saíram os gols de uma equipe?
+\item[QC7] Qual a soma de xG de uma equipe em uma partida, comparada aos gols marcados?
+\item[QC8] Qual jogador acumulou mais xG em uma competição e quantos gols ele marcou?
+\item[QC9] Quais finalizações com xG alto (acima de 0,3) não resultaram em gol?
+\end{description}
+\vspace{2mm}
+{\small A numeração é a da proposta. A QC2 (substituições) e a QC5 (faltas e cartões) saíram com o recorte.}
+\end{frame}
+
+\begin{frame}{Fontes}
+\begin{itemize}
+\item \textbf{Especialista do domínio:} Fernando Motta, fundador da FutMais e ex-analista de desempenho da Federação Portuguesa de Futebol
+\item \textbf{Materiais de referência:} Regras do Jogo da IFAB/CBF e a documentação de eventos do StatsBomb
+\item \textbf{Reúso:} gUFO, importada pelo OWL gerado. Consultamos também a BBC Sport Ontology, o SPADL e as classes de partida e jogador da Wikidata
+\item \textbf{Dados:} StatsBomb Open Data, Copa do Mundo de 2022 (64 partidas, lance a lance)
+\item \textbf{Ferramentas:} Tonto no VS Code para modelar e exportar para gUFO, Python para o importador e Apache Jena Fuseki como base de triplas
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- ontologia
+\begin{frame}{Visão geral da ontologia}
+\begin{columns}[c]
+\begin{column}{0.62\textwidth}
+\centering
+\includegraphics[height=0.86\textheight]{ontologia.pdf}
+\end{column}
+\begin{column}{0.36\textwidth}
+\scriptsize\raggedright
+\textbf{Enumerações}\par\vspace{2mm}
+\textbf{Posicao}: Goleiro, Lateral, Zagueiro, Volante, Meia, Ponta, Atacante\par\vspace{1.5mm}
+\textbf{TipoFinalizacao}: JogadaCorrida, Penalti, CobrancaDeFalta, Escanteio\par\vspace{1.5mm}
+\textbf{ParteDoCorpo}: PeDireito, PeEsquerdo, Cabeca, Outra\par\vspace{1.5mm}
+\textbf{ResultadoFinalizacao}: Defendida, Bloqueada, ParaFora\par\vspace{1.5mm}
+\textbf{TempoDeJogo}: PrimeiroTempo, SegundoTempo, PrimeiraProrrogacao, SegundaProrrogacao\par\vspace{1.5mm}
+\textbf{Fase}: FaseDeGrupos, Oitavas, Quartas, Semifinal, DisputaDeTerceiro, Final
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Pessoa, Jogador e Convocação}
+\centering
+\includegraphics[width=0.6\textwidth]{recorte_convocacao.pdf}\par
+\begin{itemize}
+\item Pessoa e Seleção são \textit{kinds}: uma pessoa é sempre pessoa
+\item Jogador é um \textit{role}: a pessoa é jogador da seleção enquanto está convocada
+\item Convocação é o \textit{relator} que liga o jogador à seleção e justifica o papel
+\item Uma pessoa pode ter várias convocações ao longo da carreira
+\end{itemize}
+\end{frame}
+
+\begin{frame}{A partida e suas partes}
+\begin{columns}[c]
+\begin{column}{0.45\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{recorte_eventos.pdf}
+\end{column}
+\begin{column}{0.53\textwidth}
+\begin{itemize}
+\item Competição, Partida, Atuação e Finalização são eventos: acontecem num intervalo de tempo e têm participantes
+\item A partida é parte estrutural da competição, e a finalização é parte estrutural da partida
+\item A atuação é parte participacional: o trecho da partida que cabe a um jogador, de quando entra até sair
+\item Exemplo: Dybala na final tem uma atuação, com titular = falso
+\item Gol é \textit{subkind} de Finalização: todo gol é uma finalização
+\item Os atributos são \texttt{const}: um evento não muda depois que acontece
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Participações e a assistência}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\centering
+\includegraphics[width=\textwidth]{recorte_participacoes.pdf}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{itemize}
+\item As seleções participam da partida como mandante ou visitante
+\item A pessoa atuou, finalizou e assistiu: as participações saem de Pessoa, que é o tipo rígido
+\item A assistência começou como um evento ligado ao gol. Na UFO um evento não causa outro diretamente, então ela virou a participação de quem deu o passe no gol
+\item O resultado é opcional: quando a finalização é um Gol, o próprio tipo já diz o resultado
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Do Tonto para o OWL}
+\begin{columns}[t]
+\begin{column}{0.46\textwidth}
+\textbf{Modelo em Tonto}
+\begin{lstlisting}[language=tonto]
+event Finalizacao {
+    minuto: const number
+    xg: const number
+    ...
+}
+subkind Gol specializes Finalizacao
+
+@participation relation Pessoa (const) [1]
+    -- finalizou -- [0..*] (addOnly) Finalizacao
+\end{lstlisting}
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{OWL gerado (trecho)}
+\begin{lstlisting}[language=turtle]
+futebol:Gol a owl:Class, gufo:EventType ;
+    rdfs:subClassOf futebol:Finalizacao .
+
+futebol:Pessoa.finalizou a owl:ObjectProperty ;
+    rdfs:domain futebol:Pessoa ;
+    rdfs:range futebol:Finalizacao ;
+    rdfs:subPropertyOf gufo:participatedIn .
+\end{lstlisting}
+\end{column}
+\end{columns}
+\vspace{3mm}
+\begin{itemize}
+\item O OWL é gerado pela exportação do Tonto, sem edição manual
+\item Cada classe recebe o tipo da gUFO: \texttt{gufo:Kind}, \texttt{gufo:Role}, \texttt{gufo:Relator}, \texttt{gufo:EventType}
+\item Participações viram subpropriedades de \texttt{gufo:participatedIn}, e as partes de eventos, de \texttt{gufo:isEventProperPartOf}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo: o pênalti de Messi na final}
+\centering
+\includegraphics[height=0.78\textheight]{instancias.pdf}\\[1mm]
+{\small Gol de pênalti aos 22 minutos de Argentina 3 x 3 França, 18/12/2022}
+\end{frame}
+
+% ---------------------------------------------------------------- implementacao
+\begin{frame}[fragile]{O mesmo lance no grafo}
+\begin{lstlisting}[language=turtle]
+d:pessoa_5503 a of:Jogador, of:Pessoa ;
+    of:Pessoa.nomePessoa "Lionel Messi" ;
+    of:Pessoa.atuou d:atuacao_3869685_5503, ... ;
+    of:Pessoa.finalizou d:finalizacao_6d527ebc, ... .
+
+d:convocacao_5503_779 a of:Convocacao ;
+    of:Convocacao.mediatesJogador d:pessoa_5503 ;
+    of:Convocacao.mediatesSelecao d:selecao_779 .      # Argentina
+
+d:finalizacao_6d527ebc a of:Gol, of:Finalizacao ;
+    of:Finalizacao.minuto 22 ;
+    of:Finalizacao.tempo of:TempoDeJogo.PrimeiroTempo ;
+    of:Finalizacao.tipo of:TipoFinalizacao.Penalti ;
+    of:Finalizacao.parteDoCorpo of:ParteDoCorpo.PeEsquerdo ;
+    of:Finalizacao.xg 0.7835 .
+\end{lstlisting}
+\vspace{2mm}
+\begin{itemize}
+\item As classes e propriedades são exatamente as do OWL gerado pelo Tonto
+\item Os IRIs das instâncias usam os identificadores do StatsBomb
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Implementação}
+\centering
+\begin{tikzpicture}[node distance=7mm]
+\node[etapa] (sb) {StatsBomb\\Open Data\\{\scriptsize JSON}};
+\node[etapa, right=of sb] (ex) {\texttt{extrair.py}\\{\scriptsize tabelas CSV}};
+\node[etapa, right=of ex] (gt) {\texttt{gerar\_triplas.py}\\{\scriptsize Turtle}};
+\node[etapa, right=of gt] (fu) {Fuseki\\{\scriptsize consultas SPARQL}};
+\node[etapa, above=8mm of gt, fill=verdeclaro, draw=verdebloco] (to) {Tonto\\{\scriptsize \texttt{futebol.ttl} (gUFO)}};
+\draw[seta] (sb) -- (ex);
+\draw[seta] (ex) -- (gt);
+\draw[seta] (gt) -- (fu);
+\draw[seta, verdebloco] (to) -- node[right, font=\scriptsize] {vocabulário} (gt);
+\draw[seta, verdebloco] (to) -| (fu);
+\end{tikzpicture}
+\vspace{5mm}
+\begin{itemize}
+\item \texttt{baixar\_dados.py} baixa os arquivos da competição, e \texttt{extrair.py} lê os eventos de cada partida e gera tabelas de partidas, seleções, jogadores, escalações e finalizações
+\item \texttt{gerar\_triplas.py} escreve o Turtle usando os termos do OWL exportado pelo Tonto
+\item No Fuseki são carregados a ontologia e o grafo, e as consultas ficam em \texttt{consultas/}
+\item Tudo em Python, sem bibliotecas externas
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Do StatsBomb para a ontologia}
+\small
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Dado & No StatsBomb & Na ontologia \\
+\midrule
+Posição & 25 posições (Right Center Back, ...) & 7 valores de \texttt{Posicao} (Zagueiro, ...) \\
+Resultado & Goal & instância de \texttt{Gol} \\
+ & Saved, Saved to Post, Saved Off Target & Defendida \\
+ & Blocked & Bloqueada \\
+ & Off T, Wayward, Post & ParaFora \\
+Tipo & Open Play, Penalty, Free Kick, Corner & JogadaCorrida, Penalti, ... \\
+Assistência & passe com \texttt{goal\_assist} & \texttt{Pessoa.assistiu} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Cobranças da disputa de pênaltis (período 5) ficam de fora: não contam no placar. Foram 41
+\item A bola na trave (Post) conta como para fora, porque não foi gol nem defesa
+\end{itemize}
+\end{frame}
+
+\begin{frame}{O grafo da Copa de 2022}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\begin{center}
+\small
+\begin{tabular}{lr}
+\toprule
+Instâncias & Quantidade \\
+\midrule
+Partidas & 64 \\
+Seleções & 32 \\
+Jogadores que entraram em campo & 680 \\
+Atuações & 1.995 \\
+Finalizações & 1.453 \\
+Gols & 169 \\
+Assistências & 110 \\
+\midrule
+Triplas & 30.050 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{block}{Conferência com o placar}
+\begin{itemize}
+\item Soma dos placares das 64 partidas: 172 gols
+\item Gols vindos de finalizações: 169
+\item Diferença de 3: os gols contra, que não são finalizações de quem marcou
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- consultas
+\begin{frame}[fragile]{Exemplo de consulta: QC7}
+\begin{lstlisting}[language=sparql]
+SELECT ?selecao (ROUND(SUM(?xg)*100)/100 AS ?xgTotal)
+       (COUNT(?gol) AS ?gols)
+WHERE {
+  ?partida of:Partida.fase of:Fase.Final ;
+           of:Partida.hasEventProperPartFinalizacao ?f .
+  ?f of:Finalizacao.xg ?xg .
+  OPTIONAL { ?f a of:Gol . BIND(?f AS ?gol) }
+  ?autor of:Pessoa.finalizou ?f .
+  ?conv of:Convocacao.mediatesJogador ?autor ;
+        of:Convocacao.mediatesSelecao/of:Selecao.nomeSelecao ?selecao .
+}
+GROUP BY ?selecao
+\end{lstlisting}
+\vspace{2mm}
+\begin{columns}[c]
+\begin{column}{0.4\textwidth}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Seleção & xG & Gols \\
+\midrule
+Argentina & 2,76 & 3 \\
+França & 2,27 & 3 \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.56\textwidth}
+\begin{itemize}
+\item Soma do xG das finalizações de cada seleção na final
+\item A seleção do autor vem da Convocação, e não de um atributo do jogador
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{QC4 e QC8}
+\begin{columns}[t]
+\begin{column}{0.44\textwidth}
+\centering
+\textbf{QC4: gols da final e assistências}\\[2mm]
+\small
+\begin{tabular}{rll}
+\toprule
+Min. & Autor & Assistência \\
+\midrule
+22 & Messi & (pênalti) \\
+35 & Di María & Mac Allister \\
+79 & Mbappé & (pênalti) \\
+80 & Mbappé & Marcus Thuram \\
+107 & Messi & - \\
+117 & Mbappé & (pênalti) \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.52\textwidth}
+\centering
+\textbf{QC8: maiores xG da Copa}\\[2mm]
+\small
+\begin{tabular}{lrr}
+\toprule
+Jogador & xG & Gols \\
+\midrule
+Lionel Messi & 6,03 & 7 \\
+Kylian Mbappé & 4,23 & 8 \\
+Robert Lewandowski & 3,13 & 2 \\
+Olivier Giroud & 3,04 & 4 \\
+Breel Embolo & 2,39 & 2 \\
+Harry Kane & 2,33 & 2 \\
+Neymar & 2,13 & 2 \\
+Lautaro Martínez & 2,12 & 0 \\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\vspace{3mm}
+{\small Os minutos seguem o StatsBomb, que conta a partir do minuto 0. Na QC8 o xG inclui pênaltis.}
+\end{frame}
+
+\begin{frame}{QC9: chances claras desperdiçadas}
+\centering
+\small
+\begin{tabular}{llrl}
+\toprule
+Jogador & Partida & xG & Resultado \\
+\midrule
+Breel Embolo & Sérvia 2 x 3 Suíça & 0,66 & ParaFora \\
+Alistair Johnston & Canadá 1 x 2 Marrocos & 0,64 & ParaFora \\
+Nicolás Tagliafico & Argentina 1 x 2 Arábia Saudita & 0,64 & Defendida \\
+Ismaïla Sarr & Inglaterra 3 x 0 Senegal & 0,63 & ParaFora \\
+Phil Foden & País de Gales 0 x 3 Inglaterra & 0,61 & ParaFora \\
+Romelu Lukaku & Croácia 0 x 0 Bélgica & 0,57 & Defendida \\
+Andreas Cornelius & Dinamarca 0 x 0 Tunísia & 0,57 & ParaFora \\
+Kylian Mbappé & França 4 x 1 Austrália & 0,55 & ParaFora \\
+\bottomrule
+\end{tabular}
+\raggedright
+\begin{itemize}
+\item Primeiras 8 de 15 linhas. Lukaku aparece de novo mais abaixo, no mesmo 0 a 0 que eliminou a Bélgica
+\item Pênaltis ficam de fora: no StatsBomb todo pênalti tem xG 0,7835, e eles ocupavam quase metade da lista
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Demonstração}
+\begin{itemize}
+\item Fuseki rodando localmente com a ontologia e o grafo carregados
+\item Consultas das QCs, uma por arquivo em \texttt{consultas/}
+\end{itemize}
+\vspace{4mm}
+\centering
+\texttt{github.com/MiguelZMurad/ontologia-futebol}
+\end{frame}
+
+% ---------------------------------------------------------------- conclusao
+\begin{frame}{Conclusões}
+\begin{itemize}
+\item A ontologia responde às 7 questões de competência com dados reais da Copa de 2022
+\item O OWL gerado pelo Tonto serviu direto como vocabulário do grafo, sem ajustes manuais
+\item A modelagem com UFO ajudou em decisões que não eram óbvias, como Jogador ser papel e a assistência ser participação
+\end{itemize}
+\begin{exampleblock}{Limitações e trabalhos futuros}
+\begin{itemize}
+\item Só uma competição. O importador recebe a competição como parâmetro e pode carregar outras do StatsBomb
+\item Voltar com substituições, faltas e cartões (QC2 e QC5)
+\item Importar dados de outra fonte, como marcações feitas em vídeo, para testar a integração
+\item Gols contra não estão no modelo
+\end{itemize}
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Referências}
+\scriptsize
+\begin{itemize}
+\item Almeida, J. P. A.; Falbo, R. A.; Guizzardi, G. (2019). Events as entities in ontology-driven conceptual modeling. \emph{ER 2019}, LNCS 11788, 469--483.
+\item Almeida, J. P. A.; Guizzardi, G.; Sales, T. P.; Falbo, R. A. (2019). gUFO: a lightweight implementation of the Unified Foundational Ontology (UFO). \url{http://purl.org/nemo/doc/gufo}
+\item Decroos, T.; Bransen, L.; Van Haaren, J.; Davis, J. (2019). Actions speak louder than goals: valuing player actions in soccer. \emph{KDD 2019}, 1851--1861.
+\item Guizzardi, G. (2005). \emph{Ontological foundations for structural conceptual models}. Tese de doutorado, University of Twente.
+\item NEMO/UFES. Tonto: linguagem textual para OntoUML. Extensão para VS Code, versão 0.9.4.
+\item StatsBomb. StatsBomb Open Data. \url{https://github.com/statsbomb/open-data}
+\item The Apache Software Foundation. Apache Jena Fuseki. \url{https://jena.apache.org}
+\end{itemize}
+\end{frame}
+
+\end{document}

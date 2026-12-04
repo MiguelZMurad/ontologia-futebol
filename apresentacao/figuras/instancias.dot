@@ -1,0 +1,26 @@
+digraph instancias {
+    graph [rankdir=TB, fontname="Helvetica", nodesep=0.35, ranksep=0.5, pad=0.1];
+    node [shape=plain, fontname="Helvetica", fontsize=12];
+    edge [fontname="Helvetica", fontsize=10];
+
+    copa [label=<<table border="1" cellborder="0" bgcolor="#ffffcc"><tr><td><u>copa2022 : Competicao</u></td></tr></table>>];
+    final [label=<<table border="1" cellborder="0" bgcolor="#ffffcc"><tr><td><u>final : Partida</u></td></tr><tr><td align="left" border="1" sides="t">data = 2022-12-18<br align="left"/>fase = Final<br align="left"/>golsMandante = 3<br align="left"/>golsVisitante = 3<br align="left"/></td></tr></table>>];
+    arg [label=<<table border="1" cellborder="0" bgcolor="#ff9999"><tr><td><u>argentina : Selecao</u></td></tr></table>>];
+    fra [label=<<table border="1" cellborder="0" bgcolor="#ff9999"><tr><td><u>franca : Selecao</u></td></tr></table>>];
+    conv [label=<<table border="1" cellborder="0" bgcolor="#99ff99"><tr><td><u>conv1 : Convocacao</u></td></tr></table>>];
+    messi [label=<<table border="1" cellborder="0" bgcolor="#ffd9d9"><tr><td><u>messi : Jogador</u></td></tr><tr><td align="left" border="1" sides="t">nomePessoa = "Lionel Messi"</td></tr></table>>];
+    atu [label=<<table border="1" cellborder="0" bgcolor="#ffffcc"><tr><td><u>atu1 : Atuacao</u></td></tr><tr><td align="left" border="1" sides="t">titular = true<br align="left"/>posicao = Ponta<br align="left"/></td></tr></table>>];
+    gol [label=<<table border="1" cellborder="0" bgcolor="#ffffcc"><tr><td><u>gol1 : Gol</u></td></tr><tr><td align="left" border="1" sides="t">minuto = 22<br align="left"/>tempo = PrimeiroTempo<br align="left"/>tipo = Penalti<br align="left"/>parteDoCorpo = PeEsquerdo<br align="left"/>xg = 0,7835<br align="left"/></td></tr></table>>];
+
+    {rank=same; conv; copa}
+    {rank=same; arg; messi; fra}
+    copa -> final [label="parte"];
+    arg -> final [label="jogouComoMandante", style=dashed];
+    fra -> final [label="jogouComoVisitante", style=dashed];
+    final -> atu [label="parte"];
+    final -> gol [label="parte"];
+    conv -> arg [label="mediation"];
+    conv -> messi [label="mediation"];
+    messi -> atu [label="atuou", style=dashed];
+    messi -> gol [label="finalizou", style=dashed];
+}

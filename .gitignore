@@ -13,6 +13,12 @@ __pycache__/
 *.synctex.gz
 *.bbl
 *.blg
+*.toc
+*.nav
+*.snm
+*.vrb
+*.fls
+*.fdb_latexmk
 
 # Sistema
 .DS_Store

@@ -1,0 +1,16 @@
+digraph ontologia {
+    graph [rankdir=LR, fontname="Helvetica", nodesep=0.9, ranksep=0.55, pad=0.1];
+    node [shape=plain, fontname="Helvetica", fontsize=12];
+    edge [fontname="Helvetica", fontsize=10];
+
+    Pessoa [label=<<table border="1" cellborder="0" bgcolor="#ff9999"><tr><td><i>«kind»</i></td></tr><tr><td><b>Pessoa</b></td></tr><tr><td align="left" border="1" sides="t">nomePessoa: string</td></tr></table>>];
+    Jogador [label=<<table border="1" cellborder="0" bgcolor="#ffd9d9"><tr><td><i>«role»</i></td></tr><tr><td><b>Jogador</b></td></tr></table>>];
+    Selecao [label=<<table border="1" cellborder="0" bgcolor="#ff9999"><tr><td><i>«kind»</i></td></tr><tr><td><b>Selecao</b></td></tr><tr><td align="left" border="1" sides="t">nomeSelecao: string</td></tr></table>>];
+    Convocacao [label=<<table border="1" cellborder="0" bgcolor="#99ff99"><tr><td><i>«relator»</i></td></tr><tr><td><b>Convocacao</b></td></tr></table>>];
+
+    Jogador -> Selecao [style=invis];
+
+    Jogador -> Pessoa [arrowhead=empty];
+    Convocacao -> Jogador [label="«mediation»", taillabel="1..*", headlabel="1"];
+    Convocacao -> Selecao [label="«mediation»", taillabel="1..*", headlabel="1"];
+}

@@ -1,0 +1,20 @@
+digraph ontologia {
+    graph [rankdir=LR, fontname="Helvetica", nodesep=0.9, ranksep=0.55, pad=0.1];
+    node [shape=plain, fontname="Helvetica", fontsize=12];
+    edge [fontname="Helvetica", fontsize=10];
+
+    Pessoa [label=<<table border="1" cellborder="0" bgcolor="#ff9999"><tr><td><i>«kind»</i></td></tr><tr><td><b>Pessoa</b></td></tr><tr><td align="left" border="1" sides="t">nomePessoa: string</td></tr></table>>];
+    Selecao [label=<<table border="1" cellborder="0" bgcolor="#ff9999"><tr><td><i>«kind»</i></td></tr><tr><td><b>Selecao</b></td></tr><tr><td align="left" border="1" sides="t">nomeSelecao: string</td></tr></table>>];
+    Partida [label=<<table border="1" cellborder="0" bgcolor="#ffffcc"><tr><td><i>«event»</i></td></tr><tr><td><b>Partida</b></td></tr><tr><td align="left" border="1" sides="t">data: date<br align="left"/>fase: Fase<br align="left"/>golsMandante: number<br align="left"/>golsVisitante: number<br align="left"/></td></tr></table>>];
+    Atuacao [label=<<table border="1" cellborder="0" bgcolor="#ffffcc"><tr><td><i>«event»</i></td></tr><tr><td><b>Atuacao</b></td></tr><tr><td align="left" border="1" sides="t">titular: boolean<br align="left"/>posicao: Posicao [0..1]<br align="left"/></td></tr></table>>];
+    Finalizacao [label=<<table border="1" cellborder="0" bgcolor="#ffffcc"><tr><td><i>«event»</i></td></tr><tr><td><b>Finalizacao</b></td></tr><tr><td align="left" border="1" sides="t">minuto: number<br align="left"/>tempo: TempoDeJogo<br align="left"/>tipo: TipoFinalizacao<br align="left"/>parteDoCorpo: ParteDoCorpo<br align="left"/>resultado: ResultadoFinalizacao [0..1]<br align="left"/>xg: number<br align="left"/></td></tr></table>>];
+    Gol [label=<<table border="1" cellborder="0" bgcolor="#ffffcc"><tr><td><i>«subkind»</i></td></tr><tr><td><b>Gol</b></td></tr></table>>];
+
+
+    Gol -> Finalizacao [arrowhead=empty];
+    Selecao -> Partida [label="jogouComoMandante", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
+    Selecao -> Partida [label="jogouComoVisitante", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
+    Pessoa -> Atuacao [label="atuou", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
+    Pessoa -> Finalizacao [label="finalizou", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
+    Pessoa -> Gol [label="assistiu", taillabel="0..1", headlabel="0..*", style=dashed, arrowhead=none];
+}

@@ -2,12 +2,14 @@ PREFIX of:   <https://github.com/MiguelZMurad/ontologia-futebol/ontologia/futebo
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 # QC9: Quais finalizações com xG alto (acima de 0,3) não resultaram em gol?
+# Pênaltis ficam de fora: no StatsBomb todo pênalti tem o mesmo xG (0,7835).
 SELECT ?jogador ?partida ?minuto ?xg ?resultado
 WHERE {
   ?f of:Finalizacao.xg ?xg ;
      of:Finalizacao.minuto ?minuto ;
      of:Finalizacao.resultado/rdfs:label ?resultado .
   FILTER(?xg > 0.3)
+  FILTER NOT EXISTS { ?f of:Finalizacao.tipo of:TipoFinalizacao.Penalti }
   ?pessoa of:Pessoa.finalizou ?f ;
           of:Pessoa.nomePessoa ?jogador .
   ?p of:Partida.hasEventProperPartFinalizacao ?f ;

@@ -25,9 +25,9 @@ digraph ontologia {
     Competicao -> Partida [dir=back, arrowtail=odiamond, taillabel="1", headlabel="2..*", label="«structural»"];
     Partida -> Atuacao [dir=back, arrowtail=odiamond, taillabel="1", headlabel="22..*", label="«participational»"];
     Partida -> Finalizacao [dir=back, arrowtail=odiamond, taillabel="1", headlabel="0..*", label="«structural»"];
-    Selecao -> Partida [label="jogouComoMandante", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
-    Selecao -> Partida [label="jogouComoVisitante", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
-    Pessoa -> Atuacao [label="atuou", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
-    Pessoa -> Finalizacao [label="finalizou", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
-    Pessoa -> Gol [label="assistiu", taillabel="0..1", headlabel="0..*", style=dashed, arrowhead=none];
+    Selecao -> Partida [label="«participation»\njogouComoMandante", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
+    Selecao -> Partida [label="«participation»\njogouComoVisitante", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
+    Pessoa -> Atuacao [label="«participation»\natuou", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
+    Pessoa -> Finalizacao [label="«participation»\nfinalizou", taillabel="1", headlabel="0..*", style=dashed, arrowhead=none];
+    Pessoa -> Gol [label="«participation»\nassistiu", taillabel="0..1", headlabel="0..*", style=dashed, arrowhead=none];
 }

@@ -77,7 +77,7 @@
 \begin{enumerate}
 \item Contexto e escopo
 \item Questões de competência e fontes
-\item A ontologia
+\item Ontologia
 \item Do modelo aos dados
 \item Consultas
 \item Conclusões
@@ -85,7 +85,7 @@
 \end{frame}
 
 % ---------------------------------------------------------------- contexto
-\begin{frame}{Contexto}
+\begin{frame}{Contexto e escopo}
 \begin{itemize}
 \item Análise de desempenho: estudar o que cada jogador e cada equipe fez em campo, para preparar treinos, jogos e contratações
 \item Os dados vêm de fontes diferentes:
@@ -111,7 +111,7 @@ Analistas de desempenho, comissões técnicas, olheiros e jornalistas que trabal
 \end{columns}
 \end{frame}
 
-\begin{frame}{Escopo: finalizações e xG}
+\begin{frame}{Contexto e escopo}
 \begin{columns}[t]
 \begin{column}{0.48\textwidth}
 \textbf{Dentro do escopo}
@@ -144,7 +144,7 @@ Analistas de desempenho, comissões técnicas, olheiros e jornalistas que trabal
 \end{frame}
 
 % ---------------------------------------------------------------- qcs
-\begin{frame}{Questões de competência}
+\begin{frame}{Questões de competência e fontes}
 \begin{description}[QC9]
 \item[QC1] Quais jogadores foram titulares de uma equipe em uma partida e em que posição?
 \item[QC3] Quais finalizações um jogador fez, com que parte do corpo e qual foi o resultado?
@@ -155,10 +155,10 @@ Analistas de desempenho, comissões técnicas, olheiros e jornalistas que trabal
 \item[QC9] Quais finalizações com xG alto (acima de 0,3) não resultaram em gol?
 \end{description}
 \vspace{2mm}
-{\small A numeração é a da proposta. A QC2 (substituições) e a QC5 (faltas e cartões) saíram com o recorte.}
+{\small A QC2 (substituições) e a QC5 (faltas e cartões) saíram com o recorte.}
 \end{frame}
 
-\begin{frame}{Fontes}
+\begin{frame}{Questões de competência e fontes}
 \begin{itemize}
 \item \textbf{Especialista do domínio:} Fernando Motta, fundador da FutMais e ex-analista de desempenho da Federação Portuguesa de Futebol
 \item \textbf{Materiais de referência:} Regras do Jogo da IFAB/CBF e a documentação de eventos do StatsBomb
@@ -169,7 +169,7 @@ Analistas de desempenho, comissões técnicas, olheiros e jornalistas que trabal
 \end{frame}
 
 % ---------------------------------------------------------------- ontologia
-\begin{frame}{Visão geral da ontologia}
+\begin{frame}{Ontologia}
 \begin{columns}[c]
 \begin{column}{0.62\textwidth}
 \centering
@@ -188,37 +188,38 @@ Analistas de desempenho, comissões técnicas, olheiros e jornalistas que trabal
 \end{columns}
 \end{frame}
 
-\begin{frame}{Pessoa, Jogador e Convocação}
+\begin{frame}{Ontologia}
 \centering
 \includegraphics[width=0.6\textwidth]{recorte_convocacao.pdf}\par
 \begin{itemize}
-\item Pessoa e Seleção são \textit{kinds}: uma pessoa é sempre pessoa
-\item Jogador é um \textit{role}: a pessoa é jogador da seleção enquanto está convocada
-\item Convocação é o \textit{relator} que liga o jogador à seleção e justifica o papel
-\item Uma pessoa pode ter várias convocações ao longo da carreira
+\item Pessoa e Seleção são \textit{kinds}, porque uma pessoa é sempre pessoa
+\item Jogador é um \textit{role}, já que a pessoa só é jogador enquanto está convocada por uma seleção
+\item A Convocação é o \textit{relator} que liga o jogador à seleção, e é ela que faz a pessoa ser jogador
+\item Uma mesma pessoa pode ter várias convocações ao longo da carreira
 \end{itemize}
 \end{frame}
 
-\begin{frame}{A partida e suas partes}
+\begin{frame}{Ontologia}
 \begin{columns}[c]
-\begin{column}{0.45\textwidth}
+\begin{column}{0.4\textwidth}
 \centering
 \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{recorte_eventos.pdf}
 \end{column}
-\begin{column}{0.53\textwidth}
+\begin{column}{0.58\textwidth}
+\small
 \begin{itemize}
-\item Competição, Partida, Atuação e Finalização são eventos: acontecem num intervalo de tempo e têm participantes
-\item A partida é parte estrutural da competição, e a finalização é parte estrutural da partida
-\item A atuação é parte participacional: o trecho da partida que cabe a um jogador, de quando entra até sair
-\item Exemplo: Dybala na final tem uma atuação, com titular = falso
-\item Gol é \textit{subkind} de Finalização: todo gol é uma finalização
-\item Os atributos são \texttt{const}: um evento não muda depois que acontece
+\item Competição, Partida, Atuação e Finalização são eventos, porque acontecem num intervalo de tempo e têm participantes
+\item A partida faz parte da estrutura da competição, assim como a finalização faz parte da estrutura da partida
+\item A atuação é o trecho da partida que cabe a um jogador, de quando ele entra até sair, por isso é uma parte participacional
+\item O Dybala, por exemplo, tem uma atuação na final com titular falso
+\item Todo gol é uma finalização, então Gol é um \textit{subkind} de Finalização
+\item Os atributos são \texttt{const}, já que um evento não muda depois que acontece
 \end{itemize}
 \end{column}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Participações e a assistência}
+\begin{frame}{Ontologia}
 \begin{columns}[c]
 \begin{column}{0.5\textwidth}
 \centering
@@ -227,15 +228,15 @@ Analistas de desempenho, comissões técnicas, olheiros e jornalistas que trabal
 \begin{column}{0.48\textwidth}
 \begin{itemize}
 \item As seleções participam da partida como mandante ou visitante
-\item A pessoa atuou, finalizou e assistiu: as participações saem de Pessoa, que é o tipo rígido
-\item A assistência começou como um evento ligado ao gol. Na UFO um evento não causa outro diretamente, então ela virou a participação de quem deu o passe no gol
-\item O resultado é opcional: quando a finalização é um Gol, o próprio tipo já diz o resultado
+\item A pessoa atuou, finalizou e assistiu. Essas participações saem de Pessoa, e não de Jogador, porque o Messi continua sendo o autor do gol mesmo depois de deixar a seleção
+\item A assistência começou como um evento ligado ao gol. Como na UFO um evento não causa outro diretamente, ela virou a participação de quem deu o passe no gol
+\item Quando a finalização é um gol, o próprio tipo já diz o resultado, por isso o atributo resultado é opcional
 \end{itemize}
 \end{column}
 \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Do Tonto para o OWL}
+\begin{frame}[fragile]{Ontologia}
 \begin{columns}[t]
 \begin{column}{0.46\textwidth}
 \textbf{Modelo em Tonto}
@@ -266,20 +267,20 @@ futebol:Pessoa.finalizou a owl:ObjectProperty ;
 \end{columns}
 \vspace{3mm}
 \begin{itemize}
-\item O OWL é gerado pela exportação do Tonto, sem edição manual
-\item Cada classe recebe o tipo da gUFO: \texttt{gufo:Kind}, \texttt{gufo:Role}, \texttt{gufo:Relator}, \texttt{gufo:EventType}
+\item O OWL sai direto da exportação do Tonto, sem edição manual
+\item Cada classe recebe o tipo correspondente da gUFO, como \texttt{gufo:Kind}, \texttt{gufo:Role}, \texttt{gufo:Relator} e \texttt{gufo:EventType}
 \item Participações viram subpropriedades de \texttt{gufo:participatedIn}, e as partes de eventos, de \texttt{gufo:isEventProperPartOf}
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Exemplo: o pênalti de Messi na final}
+\begin{frame}{Ontologia}
 \centering
 \includegraphics[height=0.78\textheight]{instancias.pdf}\\[1mm]
 {\small Gol de pênalti aos 22 minutos de Argentina 3 x 3 França, 18/12/2022}
 \end{frame}
 
 % ---------------------------------------------------------------- implementacao
-\begin{frame}[fragile]{O mesmo lance no grafo}
+\begin{frame}[fragile]{Do modelo aos dados}
 \begin{lstlisting}[language=turtle]
 d:pessoa_5503 a of:Jogador, of:Pessoa ;
     of:Pessoa.nomePessoa "Lionel Messi" ;
@@ -304,7 +305,7 @@ d:finalizacao_6d527ebc a of:Gol, of:Finalizacao ;
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Implementação}
+\begin{frame}{Do modelo aos dados}
 \centering
 \begin{tikzpicture}[node distance=7mm]
 \node[etapa] (sb) {StatsBomb\\Open Data\\{\scriptsize JSON}};
@@ -327,7 +328,7 @@ d:finalizacao_6d527ebc a of:Gol, of:Finalizacao ;
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Do StatsBomb para a ontologia}
+\begin{frame}{Do modelo aos dados}
 \small
 \begin{center}
 \begin{tabular}{lll}
@@ -350,7 +351,7 @@ Assistência & passe com \texttt{goal\_assist} & \texttt{Pessoa.assistiu} \\
 \end{itemize}
 \end{frame}
 
-\begin{frame}{O grafo da Copa de 2022}
+\begin{frame}{Do modelo aos dados}
 \begin{columns}[c]
 \begin{column}{0.5\textwidth}
 \begin{center}
@@ -385,7 +386,8 @@ Triplas & 30.050 \\
 \end{frame}
 
 % ---------------------------------------------------------------- consultas
-\begin{frame}[fragile]{Exemplo de consulta: QC7}
+\begin{frame}[fragile]{Consultas}
+\textbf{QC7: xG e gols das seleções na final}\\[1mm]
 \begin{lstlisting}[language=sparql]
 SELECT ?selecao (ROUND(SUM(?xg)*100)/100 AS ?xgTotal)
        (COUNT(?gol) AS ?gols)
@@ -422,7 +424,7 @@ França & 2,27 & 3 \\
 \end{columns}
 \end{frame}
 
-\begin{frame}{QC4 e QC8}
+\begin{frame}{Consultas}
 \begin{columns}[t]
 \begin{column}{0.44\textwidth}
 \centering
@@ -465,8 +467,9 @@ Lautaro Martínez & 2,12 & 0 \\
 {\small Os minutos seguem o StatsBomb, que conta a partir do minuto 0. Na QC8 o xG inclui pênaltis.}
 \end{frame}
 
-\begin{frame}{QC9: chances claras desperdiçadas}
+\begin{frame}{Consultas}
 \centering
+\textbf{QC9: finalizações com xG alto que não viraram gol}\\[2mm]
 \small
 \begin{tabular}{llrl}
 \toprule
@@ -489,7 +492,7 @@ Kylian Mbappé & França 4 x 1 Austrália & 0,55 & ParaFora \\
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Demonstração}
+\begin{frame}{Consultas}
 \begin{itemize}
 \item Fuseki rodando localmente com a ontologia e o grafo carregados
 \item Consultas das QCs, uma por arquivo em \texttt{consultas/}
